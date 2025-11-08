@@ -1,0 +1,67 @@
+
+# Logs and state
+**/logs/
+**/.state/
+
+# --- Local clutter ---
+.DS_Store
+.idea/
+Thumbs.db
+
+# --- Emacs temporary files (keep configs like .emacs.d/)
+*~
+\#*\#
+.\#*
+
+# --- Vim swap/backup (keep vimrc, plugins, etc.)
+*.swp
+*.swo
+*.swn
+
+# --- VS Code / Cursor (keep .vscode/, settings.json, extensions.json, etc.)
+.history/
+
+# Generated source summary
+docs/repo-summary.md
+
+# Generated binaries
+**/upstream/
+**/apt/
+**/user-data
+**/_build/
+**/bin/
+**/.ts/
+**/**_VARS.fd
+# Generated project files
+/active-project.mk
+/.devcontainer
+/.container
+**/*.qcow2
+**/*.raw
+**/*.deb
+**/*.rpm
+**/*.tar.gz
+**/*.tgz
+**/*.vhdx
+**/*.vmdk
+**/*.img
+
+# Archives
+**/*.gz
+**/*.zip
+**/*.deb
+**/*.tgz
+
+
+# Secrets
+**/secrets/
+**/env/
+
+# Keep plugin + settings, ignore transient layout
+workspace.json
+
+# Obsidian stuff
+/docs/.obsidian/
+**/*.pdf
+
+.vscode/

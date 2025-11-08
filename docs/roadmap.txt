@@ -1,0 +1,109 @@
+SST — Swiss Software Tool
+=========================
+
+Purpose
+-------
+SST unifies software packaging, image building, and reproducible
+distribution across all ecosystems.  It replaces fpm, linuxkit,
+docker buildx, packer, and portions of RPM/DEB/APK tooling with a
+single deterministic Go implementation.
+
+Roadmap
+-------
+
+(1) Finish FPM Compatibility
+    ------------------------
+    • Complete CLI parity with fpm for .deb and .rpm
+    • Pass all flag and metadata tests (depends, scripts, etc.)
+    • Deterministic, byte-for-byte rebuilds verified with sst verify --compare
+    • Optional json, sbom, and diff output modes
+
+(2) Make Bootable LinuxKit-like Images
+    ----------------------------------
+    • sst build-image command: combine kernel, initrd, and root packages
+    • Use bpm packages as layer inputs
+    • Deterministic qcow2/raw outputs with build manifests
+    • Replace linuxkit yaml with short sst yaml
+
+(3) Build the 20 Certified Packages Reproducibly
+    ---------------------------------------------
+    • Identify and rebuild core certified packages (glibc, openssl, coreutils, etc.)
+    • Use sst build-from-source to ensure byte identity
+    • Publish verification hashes and manifests
+    • Foundation for NIST and compliance demonstrations
+
+(4) SST Factory and Factory VM
+    ---------------------------
+    • Self-contained VM with zfs backend and bpm cache
+    • Runs all builds deterministically (Go, C, Python, Ruby, etc.)
+    • Ships ready to run: `sst factory start`
+    • Gitea + ZFS artifact store for reproducible repos
+
+(5) SST Packer Extract / Build
+    ---------------------------
+    • `sst packer extract <qcow>` → unpack to directory + manifest
+    • `sst packer build` → rebuild qcow/raw deterministically
+    • Replace HashiCorp packer with 100 lines of Go
+    • Emphasis on reproducible packer graphs
+
+(6) SST Image -tobpm / -frombpm
+    ----------------------------
+    • Convert existing distro images package-by-package to bpm
+    • `sst image tobpm alma.qcow2` → alma.bpm.qcow2
+    • `sst image frombpm alma.bpm.qcow2` → alma-deb.qcow2 / alma-rpm.qcow2
+    • Packages named rpm2deb-<pkg>.deb etc.
+    • The world unifies under bpm as the canonical layer
+
+(7) macOS VZ Utility
+    -----------------
+    • Small helper providing:
+        – File sharing (virtio-fs)
+        – Networking (vmnet / shared NAT)
+        – Block devices
+    • `sst vz run <image>` launches VMs locally
+    • Replacement for lima/multipass with 1-second startup
+
+(8) SST Dagger
+    -----------
+    • Deterministic build graph engine
+    • Replaces docker buildx / dagger.io with reproducible steps
+    • Integrated bpm caching and sbom tracing
+
+(9) SST Go / Python / Ruby Packetizers
+    -----------------------------------
+    • sst go package <repo> → bpm / deb / rpm
+    • sst python package <module> → bpm
+    • sst ruby package <gem> → bpm
+    • Uniform metadata schema and version provenance
+
+(10) Hosting Factories
+     ------------------
+     • Deployable sst-factory instances on Hetzner, AWS, on-prem
+     • ZFS backend, wireguard, vault
+     • Managed reproducible build service
+
+(11) Plugins to Convert Ecosystem Codebases
+     --------------------------------------
+     • Start mass conversion of Go/Python/Ruby/etc.
+       into deterministic bpm packages
+     • Plugin SDK: sst plugin create <lang>
+
+(12) Marketing — Strategically, Shockingly
+     --------------------------------------
+     • Announce SST as the universal reproducible build system
+     • Publish results: “We rebuilt Linux deterministically.”
+     • Friendly outreach to fpm community
+     • Open source, GPL-3 or AGPL to prevent fragmentation
+     • Demonstrate working code: nothing markets better
+
+------------------------------------------------------------
+Future ideas / open lines:
+------------------------------------------------------------
+
+* (13)
+* (14)
+* (15)
+
+------------------------------------------------------------
+End of document
+------------------------------------------------------------

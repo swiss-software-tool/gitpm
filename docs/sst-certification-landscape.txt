@@ -1,0 +1,84 @@
+# SST / BPM CERTIFICATION LANDSCAPE
+# Date: 2025-11-08
+
+This document summarizes the three principal global certification regimes
+for cryptographic and trusted software components, and indicates how the
+SST Factory and bpm toolchain integrate with each.
+
+-----------------------------------------------------------------------
+1. UNITED STATES — NIST CMVP / FIPS 140 PROGRAM
+-----------------------------------------------------------------------
+Authority:  National Institute of Standards and Technology (NIST)
+Program:    Cryptographic Module Validation Program (CMVP)
+Standard:   FIPS 140-3 and SP 800-140x subseries
+Scope:      Software, hardware, and firmware modules implementing crypto
+Labs:       NVLAP-accredited independent labs (A2LA, UL, Lightship, etc.)
+
+Current process:
+ - Vendor submits module and documentation.
+ - Lab performs algorithmic and operational tests.
+ - NIST publishes certificate with module hash and metadata.
+
+Integration with SST / bpm:
+ - SST Factory reproduces the binary bit-for-bit from open manifests.
+ - bpm verify shows identical SHA256 to the certified module.
+ - NIST or the lab can publish results directly to GitHub/Gitea.
+ - Re-certification after CVEs becomes a minutes-long rebuild.
+
+-----------------------------------------------------------------------
+2. EUROPEAN UNION — ENISA / COMMON CRITERIA / EUCC
+-----------------------------------------------------------------------
+Authority:  ENISA (European Union Agency for Cybersecurity)
+Programs:   Common Criteria (EAL levels), EU Cybersecurity Certification (EUCC)
+Scope:      Secure operating systems, crypto libraries, firmware, cloud systems
+Labs:       ANSSI (France), BSI (Germany), CCN (Spain), and others.
+
+Current process:
+ - Product evaluation at accredited national lab.
+ - Evidence packages include source, build procedures, test logs.
+
+Integration with SST / bpm:
+ - SST Factory provides the "evidence generation" step automatically.
+ - Reproducible SBOM and build manifests replace proprietary build scripts.
+ - Deterministic artifacts support EAL4+ or EUCC "High" level proofs.
+ - Labs audit the manifest, not the opaque vendor build chain.
+
+-----------------------------------------------------------------------
+3. CHINA — SCA / COMMERCIAL CRYPTOGRAPHY CERTIFICATION
+-----------------------------------------------------------------------
+Authority:  State Cryptography Administration (SCA, 国家密码管理局)
+Program:    商用密码产品认证 (Commercial Cryptography Product Certification)
+Standards:  GM/T 0003-2012, SM2/SM3/SM4 algorithms, GM/T 0054, etc.
+Scope:      Hardware and software modules using state-approved algorithms.
+Labs:       OSCCA-licensed provincial and national testing centers.
+
+Current process:
+ - Vendor submits compiled binaries and documentation.
+ - Labs manually verify algorithm implementation and integrity.
+
+Integration with SST / bpm:
+ - bpm manifests prove that binaries are built from approved source
+   without external toolchain contamination.
+ - Factory mode enforces "国产可控" (indigenous controllability).
+ - Provides direct reproducibility evidence for GM/T compliant modules.
+
+-----------------------------------------------------------------------
+SUMMARY — UNIFIED OPEN CERTIFICATION MODEL
+-----------------------------------------------------------------------
+Goal:  One reproducible factory + one package manager → all certifications.
+
+| Region | Body     | Programme               | SST / bpm Integration |
+|--------|----------|-------------------------|-----------------------|
+| USA    | NIST     | FIPS 140 / CMVP         | Verified binary hashes and public manifests |
+| EU     | ENISA    | Common Criteria / EUCC  | Automated evidence and SBOM builds |
+| China  | SCA      | 商用密码认证              | Controlled, deterministic native builds |
+
+By 2026 the same SST factory VM can generate and test the entire chain:
+  source → deterministic build → certified binary → bpm package → VM image.
+
+Certification ceases to be a vendor privilege and becomes a public,
+reproducible process under open governance.
+
+-----------------------------------------------------------------------
+END OF DOCUMENT
+-----------------------------------------------------------------------

@@ -1,0 +1,12 @@
+schema: v1.3
+kind: package
+name: demo
+version: 1.0.0
+repo: .
+source:
+  method: local
+build:
+  steps:
+    - run: mkdir -p $BUILDROOT/usr/local/bin
+    - run: printf '#!/bin/sh\necho hello world\n' > $BUILDROOT/usr/local/bin/hello
+    - run: chmod 0755 $BUILDROOT/usr/local/bin/hello

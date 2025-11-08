@@ -1,0 +1,123 @@
+# SST PROCESS TO CERTIFY SOFTWARE FOR THE WORLD
+# Date: 2025-11-08
+
+The Swiss Software Tool (SST) establishes a unified, reproducible pathway
+for global cryptographic and system certification.  It transforms the
+decades-old, vendor-driven certification model into an open,
+machine-verifiable process, powered by deterministic builds and
+public manifests.
+
+-----------------------------------------------------------------------
+1. OBJECTIVE
+-----------------------------------------------------------------------
+To make certification evidence reproducible, portable, and verifiable
+across all major regimes — NIST (FIPS 140, USA), ENISA (EUCC / Common
+Criteria, Europe), and SCA (Commercial Crypto Certification, China).
+
+Instead of each vendor submitting unique binaries to closed labs,
+SST supplies a factory VM and the bpm toolchain that can regenerate
+the exact certified binaries from public manifests.  Certification
+ceases to depend on trust in a single vendor and becomes an
+auditable, repeatable act.
+
+-----------------------------------------------------------------------
+2. THE SST CERTIFICATION PIPELINE
+-----------------------------------------------------------------------
+
+  [Source Repository]
+         |
+         v
+  bpm manifest  ->  fully declared dependencies, versions, build rules
+         |
+         v
+  SST Factory VM (deterministic build environment)
+         |
+         v
+  Reproducible Binary Artifacts (.deb / .rpm / .apk / raw ELF)
+         |
+         v
+  bpm verify --hash  ->  identical to reference certification digest
+         |
+         v
+  Certification Lab executes standard functional / crypto tests
+         |
+         v
+  Lab or NIST / ENISA / SCA publishes the verified digest
+  directly on a public registry (GitHub, Gitea, NIST CMVP portal, etc.)
+
+Each step is automated and auditable.  The factory VM can be exported,
+rebuilt, and verified by any lab or agency worldwide.
+
+-----------------------------------------------------------------------
+3. ROLES AND RESPONSIBILITIES
+-----------------------------------------------------------------------
+
+  • SST Factory:  Provides deterministic build environments,
+    reproducible toolchains, and signed manifests.
+
+  • bpm:          Builds, verifies, and compares binary packages,
+    ensuring bit-for-bit identity with the certified reference.
+
+  • Certification Labs:  Execute only the functional and
+    cryptographic validation — not rebuilds.
+
+  • Standards Bodies (NIST / ENISA / SCA):  Host and publish the
+    public certification entries with verified SHA256 hashes.
+
+-----------------------------------------------------------------------
+4. HOW IT CHANGES CERTIFICATION
+-----------------------------------------------------------------------
+
+  • Reproducible builds replace opaque vendor submissions.
+  • Labs verify evidence instead of rebuilding from scratch.
+  • Certification time drops from weeks to hours.
+  • CVE patches can be re-certified the same day.
+  • Source and binary equivalence becomes a public proof, not a claim.
+  • Certification bodies regain control of their evidence base.
+
+This unifies global assurance under an open technical foundation rather
+than political or commercial boundaries.
+
+-----------------------------------------------------------------------
+5. INITIAL IMPLEMENTATION STEPS
+-----------------------------------------------------------------------
+
+  1. Rebuild the 20 core certified packages (OpenSSL, kernel crypto,
+     libgcrypt, NSS, etc.) bit-for-bit reproducibly.
+  2. Create a reference "BusyBoot" VM with these packages preinstalled.
+  3. Publish bpm manifests and reference hashes for each module.
+  4. Invite NIST, ENISA, and SCA labs to run their own functional tests
+     inside the same factory VM.
+  5. Encourage publication of results directly on public registries.
+  6. Demonstrate re-certification on a CVE patch within one day.
+  7. Extend the approach to all runtime environments (Debian, Alma,
+     Fedora, Alpine, SUSE).
+
+-----------------------------------------------------------------------
+6. LONG-TERM VISION
+-----------------------------------------------------------------------
+
+  • One reproducible factory for all global certifications.
+  • Certified source manifests stored in Git (immutable, signed).
+  • Rebuilds executable anywhere (local, lab, or cloud) with identical
+    byte output.
+  • BPM packages become the lingua franca of certified software.
+  • Public, federated registries of certified builds replace vendor
+    silos.
+  • Certification data (hashes, SBOMs, signatures) becomes part of the
+    open scientific record.
+
+-----------------------------------------------------------------------
+7. STRATEGIC MESSAGE
+-----------------------------------------------------------------------
+
+SST does not replace certification bodies — it empowers them.
+It eliminates redundant labor and restores public verifiability.
+Every government, company, and citizen gains the ability to rebuild
+and verify the software they depend on.
+
+Certification becomes continuous, global, and free of monopoly.
+
+-----------------------------------------------------------------------
+END OF DOCUMENT
+-----------------------------------------------------------------------

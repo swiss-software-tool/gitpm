@@ -1,0 +1,14 @@
+schema: v1.3
+kind: package
+name: bpm
+version: 0.1.0
+repo: .
+source:
+  method: local
+
+build:
+  steps:
+    # build the Go binary deterministically
+    - run: mkdir -p $BUILDROOT/usr/local/bin
+    - run: go build -trimpath -o $BUILDROOT/usr/local/bin/bpm ./cmd/bpm
+    - run: strip $BUILDROOT/usr/local/bin/bpm || true

@@ -1,0 +1,113 @@
+-------------------------------------------------------------------------------
+                    S S T   —   The Swiss Software Tool
+             Global Implications and Strategic Architecture Summary
+-------------------------------------------------------------------------------
+
+1.  UNIFICATION OF SOFTWARE DELIVERY
+------------------------------------
+SST re-architects how the world builds, delivers, and maintains software.
+It unites development, integration, deployment, and servicing in a single,
+reproducible framework.  Every build and runtime is defined by versioned
+manifests and executed deterministically inside a minimal self-hosting VM.
+
+Result: every binary and service becomes provable, auditable, and portable.
+The global software supply chain is replaced by an industrial process.
+
+Developers, integrators, and operators all share the same open manifest
+language and the same build tools.  CI/CD pipelines, vendor-specific build
+systems, and opaque packaging formats disappear.
+
+-------------------------------------------------------------------------------
+
+2.  THE INDUSTRIAL MODEL
+------------------------
+SST plays the role that ASML plays for semiconductors: the neutral, trusted
+machine that every participant depends on.  Economically it resembles
+iTunes for infrastructure — S2 provides the secure platform, while others
+supply certified artifacts and receive transparent revenue through signed
+license manifests.  Every action is reproducible and auditable.
+
+Infrastructure becomes a unified market where installation, upgrade, and
+support are deterministic functions instead of proprietary workflows.
+
+-------------------------------------------------------------------------------
+
+3.  ARCHITECTURE
+----------------
+The platform is Kubernetes-centric, GitOps-driven, and zero-trust.
+
+   - Git is the single source of truth.
+   - FluxCD applies desired state.
+   - Vault isolates and manages secrets.
+   - Sigstore anchors cryptographic provenance.
+   - OpenFGA / OPA define authorization.
+   - ZFS, Longhorn, Harbor, Gitea, and Velero/Restic form the core stack.
+
+All components, including the installer, are manifest-driven and run
+reproducibly inside the same minimal VM.  The system behaves identically
+in open clouds, HPC clusters, or air-gapped environments.
+
+-------------------------------------------------------------------------------
+
+4.  FEDERATION THROUGH ROLES
+----------------------------
+SST defines the roles that map to real supply chains:
+
+   DEV  - Software Service Developers create SSDKs
+   HI   - Hardware Integrators deliver HIKs and HardwareProbe manifests
+   EU   - End Users assemble Projects from certified artifacts
+   CONT - Contributors extend diagnostics and services
+
+Each role exchanges Provider Artifacts — signed, versioned, reproducible
+units organized by provider namespace.  Together they form a federated,
+global software library.
+
+-------------------------------------------------------------------------------
+
+5.  CERTIFICATION AND ECONOMICS
+-------------------------------
+Because every build is deterministic, certification transforms completely.
+Security labs verify binaries instead of rebuilding them.  National bodies
+(NIST, EUCC, OSCCA) can re-run proofs automatically.  What took months
+becomes minutes.
+
+Licensing and billing are handled through signed manifests in Git; there
+is no runtime lock-in.  Users pay for actions, not entitlements.
+
+-------------------------------------------------------------------------------
+
+6.  STRATEGIC ENTRY: HIGH-PERFORMANCE COMPUTING
+-----------------------------------------------
+SST enters through HPC — the environment most burdened by complex,
+fragile clusters.  By packaging entire Lustre or SLURM stacks as
+reproducible kits, SST delivers 100× the productivity of traditional
+deployment tools.  From HPC it expands naturally into AI, cloud, and
+enterprise automation.
+
+-------------------------------------------------------------------------------
+
+7.  GLOBAL IMPACT
+-----------------
+1. Reproducibility becomes the standard for trust and certification.
+2. Every organization gains sovereign control of its secrets and builds.
+3. The toolchain landscape collapses: Ansible, Terraform, Helm, CI/CD,
+   and custom scripts converge into one declarative model.
+4. Certification becomes democratized — any group can produce and prove
+   trusted software.
+5. The software economy realigns toward orchestration and verification.
+6. Academic and public research gain a reproducible DevOps substrate.
+
+-------------------------------------------------------------------------------
+
+8.  THE INFLECTION
+------------------
+SST is crossing from project to infrastructure layer.
+It stands to software supply chains as Git stood to source control
+and Docker to containerization: the invisible, universal foundation.
+
+SST industrializes software.
+It makes the impossible reproducible,
+the opaque auditable,
+and the proprietary collaborative.
+
+-------------------------------------------------------------------------------
