@@ -1,0 +1,19 @@
+schema: v1.3
+kind: package
+
+name: sst-emacs
+version: 30.2
+
+repo: https://github.com/emacs-mirror/emacs
+
+source:
+  method: git
+  tag: emacs-30.2
+  signed: false
+
+build:
+  steps:
+    - run: ./autogen.sh
+    - run: ./configure --prefix=/usr --without-x --without-ns
+    - run: make -j$(nproc)
+    - run: make install DESTDIR=${BUILDROOT}

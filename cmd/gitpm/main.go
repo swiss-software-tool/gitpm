@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/swiss-software-tool/bpm/internal/cli"
+	"github.com/swiss-software-tool/gitpm/internal/cli"
 )
 
 func main() {

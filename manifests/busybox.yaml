@@ -1,0 +1,26 @@
+schema: v1.3
+kind: package
+
+name: busybox
+version: 1.36.1
+repo: https://github.com/mirror/busybox
+
+source:
+  method: git
+  tag: 1_36_1
+  signed: false        # Upstream uses lightweight tags, not signed
+  sha256: ""           # Not provided (no official tarball hash)
+
+build:
+  steps:
+    # Use the default BusyBox config and build everything static
+    - run: make defconfig
+    - run: make -j$(nproc)
+    - run: mkdir -p $BUILDROOT/usr/bin
+    - run: cp -a busybox $BUILDROOT/usr/bin/
+
+# notes:
+#   - This manifest fetches directly from the BusyBox mirror on GitHub.
+#   - The tag '1_36_1' is an unsigned, lightweight tag.
+#   - No external integrity data is currently verified.
+#   - The resulting packages are deterministic but not cryptographically trusted.

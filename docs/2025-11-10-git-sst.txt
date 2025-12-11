@@ -1,0 +1,59 @@
+git-sst: The Swiss Software Tool for the World
+
+Purpose: unify source, build, and certification for all software and systems through deterministic automation.
+	1.	Goals
+
+	•	Build upstream software from git into reproducible deb, rpm, oci, vm artifacts.
+	•	Integrate dev, ci, and release environments through a single typed workspace definition.
+	•	Replace complex, opaque toolchains with transparent, certifiable builds.
+	•	Preserve full compatibility with git, dockerfiles, github actions, and existing package formats.
+
+	2.	Core principles
+
+	•	Upstream always preferred; distro patches tracked as branches.
+	•	Determinism: controlled timestamps, fixed env, stable toolchains.
+	•	Transparency: every artifact has sbom, provenance, and checksum.
+	•	Minimalism: small composable commands, no background daemons.
+	•	Universality: same workflows for developer, factory, ci, certifier.
+
+	3.	Main components
+3.1 git lfs+
+
+	•	Lightweight extension replacing git-annex complexity.
+	•	Server-side clone creates ro workspace linked to master repo.
+	•	Client mounts ro layer via sshfs, nfs, or zfs snapshot; rw overlay is local.
+	•	Push syncs deltas and new large files to server store.
+	•	.gitlfs+config defines backend and environment.
+	•	Optional dev-container or vm backend mounts workspace automatically.
+
+3.2 bpm (builder package manager)
+	•	Builds certified debs and rpms from source or tarball.
+	•	Reproducible by default (fixed env, ldflags, timestamps).
+	•	Deterministic metadata and sbom generation.
+	•	Optional deb2rpm or rpm2deb converters for uniform output.
+
+3.3 Factory
+	•	Orchestrates builds across reproducible containers or vms.
+	•	All inputs tracked in git, all outputs content-addressed.
+	•	Workspaces: dev, build, test, debug, cert.
+	•	Each workspace reproducible and shareable.
+	•	Factory runners connect to github actions or gitlab ci.
+
+3.4 Integration
+	•	github actions runs-on: sst-factory executes builds in deterministic workspace.
+	•	dockerfiles accepted but FROM: generalized to act as include directive or bpm-built base.
+	•	oci layers optional; can export ext2 or qcow for reproducibility.
+	•	caching handled by lightweight git-aware content cache under zfs.
+
+	4.	Operation model
+
+	•	git lfs+ clone –workspace build creates workspace on factory.
+	•	build reproducible container or vm via bpm and debootstrap.
+	•	test, certify, release as sbom-signed artifacts.
+	•	sboms and provenance pushed alongside git tags.
+
+	5.	Strategic roadmap
+Phase B: reproducible vm and container builder replacing buildkit, linuxkit, packer.
+Phase C: factory based on git and zfs, minimal caching, annex-like storage.
+Phase A: certifiable core packages (glibc, busybox, kernel, toolchain).
+Outcome: unified reproducible build infrastructure for the world.

@@ -1,0 +1,73 @@
+SST 2025 REVIEWED STRATEGIC ROADMAP
+-----------------------------------
+
+Purpose
+-------
+Define a short, credible path to overturn existing Linux distribution
+mechanisms and certification monopolies through reproducible,
+upstream-first builds of key runtime components.
+
+Core Direction
+---------------
+SST abandons the patch-based maintenance model. All runtimes and
+VM/container substrates are rebuilt directly from upstream git, under
+deterministic conditions, without local modifications. If a patch is
+needed to build, SST files a PR upstream; if rejected, the package is
+excluded. Upstream adoption is mandatory for ecosystem viability.
+
+Stage 1: Certified Core Targets
+-------------------------------
+Primary focus is on libc and foundational components shared by all
+distributions.
+
+Targets:
+  * glibc (upstream FSF, Red Hat variant, Debian/Ubuntu variant)
+  * musl (Alpine lineage)
+  * uclibc or dietlibc (embedded)
+  * Linux kernel (stock LTS, no vendor patches)
+  * systemd + dbus
+  * busybox, zlib, openssl or boringssl
+
+Goal: build, hash, and boot identical artifacts reproducibly.
+
+Stage 2: Patchless IoT / Talos Substrate
+----------------------------------------
+A small OS lineage (~30 manifests) providing kernel + init + net +
+crypto + toolchain. Built via:
+  git → bpm → bfb → deb → oci → qcow2
+
+Characteristics:
+  * No Docker, BuildKit, or LinuxKit dependencies.
+  * Deterministic environment (SOURCE_DATE_EPOCH=0, TZ=UTC, etc.)
+  * Rebuilds entirely from upstream git sources.
+  * Outputs reproducible IoT and Talos-class VM/container images.
+
+Stage 3: Certification Engagement
+---------------------------------
+Engage NIST, NSA, and EAL labs with reproducible build logs, SBOMs,
+and SLSA-level attestations. Request automated acceptance of certified
+glibc and kernel variants if proofs are machine-verifiable. If granted,
+SST becomes the certification substrate for all vendors.
+
+Stage 4: Strategic Consequences
+-------------------------------
+* Red Hat, Canonical, and other vendors lose monopoly on "certified"
+  runtime builds.
+* Upstream projects gain direct certification paths through SST.
+* SST factory becomes the canonical supply chain for trusted Linux
+  components.
+* "Current Linux" evolves into a moving, continuously certified line of
+  upstream convergence, not a static distribution.
+
+Summary
+-------
+1. Build from upstream git only.
+2. File and track all patches upstream.
+3. Certify automatically where proofs are reproducible.
+4. Deliver minimal, reproducible IoT and Talos substrates first.
+5. Extend to full distribution coverage only when upstream accepts the
+   model.
+
+This roadmap merges practical engineering with disruptive leverage.
+It is achievable within months and sufficient to trigger structural
+change in the Linux ecosystem.

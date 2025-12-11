@@ -5,10 +5,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-
 	"github.com/spf13/cobra"
-
-	"github.com/swiss-software-tool/bpm/pkg/bpmpkg"
+	"github.com/swiss-software-tool/gitpm/internal/gitpm"
 )
 
 // NewRootCmd is the top-level CLI constructor.

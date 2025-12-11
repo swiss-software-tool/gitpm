@@ -1,0 +1,57 @@
+bpm next steps
+---------------
+
+Goal
+bpm must handle .deb packages with full fidelity and reproducibility. It will become the base tool for building certifiable packages and assembling factories. rpm support is secondary and may be achieved later through a deterministic deb2rpm converter.
+
+Priorities
+1. Complete .deb semantics to match dpkg, fpm, and nfpm.
+2. Maintain bit-for-bit reproducibility of all generated packages.
+3. Ensure builds work without external tools.
+
+Deb package requirements
+1. Archive layout
+   - debian-binary file with content "2.0\n"
+   - control.tar.* and data.tar.* in that order
+   - deterministic ar headers: uid, gid, mode, mtime = 0
+2. Control fields
+   - Required: Package, Version, Architecture, Maintainer, Description, Installed-Size
+   - Optional but useful: Depends, Pre-Depends, Recommends, Suggests, Provides, Conflicts, Breaks, Replaces, Section, Priority, Homepage, Multi-Arch, Essential, Built-Using
+   - Field ordering and trailing newline must match dpkg formatting
+3. Control-info files
+   - Include preinst, postinst, prerm, postrm if provided
+   - Include conffiles list and ensure corresponding files exist in data.tar.*
+   - Include triggers if available
+4. Data payload
+   - Deterministic file ordering and permissions
+   - Fixed uid/gid (0/0), uname/gname ("root"/"root")
+   - Fixed mtime = 0
+   - Preserve directories, symlinks, and hardlinks
+   - Compute Installed-Size from final payload
+   - Support selectable compression (gz, xz, zst)
+5. Environment for reproducibility
+   - SOURCE_DATE_EPOCH=0
+   - TZ=UTC
+   - LANG=C
+   - LC_ALL=C
+   - KBUILD_BUILD_TIMESTAMP=0
+   - KBUILD_BUILD_USER=nobody
+   - KBUILD_BUILD_HOST=sst
+   - LDFLAGS=-Wl,--build-id=none
+
+Validation and testing
+1. Build each package twice; compare SHA256 checksums for exact identity.
+2. Extract and inspect control.tar.* and data.tar.* to confirm timestamps and owners.
+3. Verify control fields and Installed-Size with dpkg-deb --info.
+4. Run dpkg-deb --contents for sanity checks.
+5. Add Go tests that rebuild twice and compare byte-level output.
+
+Future enhancements
+1. Implement conffile hashing and automatic Installed-Size computation.
+2. Add support for multi-line long descriptions and field wrapping.
+3. Allow build-time dependency resolution for factories.
+4. Generate SBOMs and provenance metadata separately in factory mode.
+5. Design a deterministic deb2rpm converter for rpm output.
+
+Summary
+Focus on .deb completeness and determinism first. rpm and higher-level build orchestration come later. bpm will replace fpm and nfpm by implementing the Debian policy fields directly in Go with a deterministic archive writer.

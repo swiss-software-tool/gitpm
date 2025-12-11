@@ -1,4 +1,4 @@
-module github.com/swiss-software-tool/bpm
+module github.com/swiss-software-tool/gitpm
 
 go 1.25
 
